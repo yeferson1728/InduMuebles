@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - MetalMuebles</title>
+    <link rel="stylesheet" href="../css/normalize.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página de productos */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .products-filter {
+            display: flex;
+            gap: 15px;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+        }
+
+        .products-search {
+            display: flex;
+            max-width: 300px;
+        }
+
+        .products-search input {
+            flex: 1;
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+        }
+
+        .products-search button {
+            padding: 8px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+        }
+
+        .products-grid {
+            margin-bottom: 40px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .pagination a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .pagination a:hover,
+        .pagination a.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>MetalMuebles</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="products.html" class="active">Productos</a></li>
+                    <li><a href="about.html">Nosotros</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" class="btn-login"><i class="fas fa-user"></i> Ingresar</a>
+                <a href="cart.html" class="btn-cart"><i class="fas fa-shopping-cart"></i> <span
+                        class="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="products-section">
+        <div class="container">
+            <h1 class="section-title">Nuestros Productos</h1>
+
+            <div class="products-header">
+                <div class="products-filter">
+                    <select class="filter-select" id="category-filter">
+                        <option value="">Todas las categorías</option>
+                        <option value="oficina">Oficina</option>
+                        <option value="sala">Sala</option>
+                        <option value="cocina">Cocina</option>
+                        <option value="exterior">Exterior</option>
+                    </select>
+                    <select class="filter-select" id="price-filter">
+                        <option value="">Ordenar por precio</option>
+                        <option value="low-high">Menor a mayor</option>
+                        <option value="high-low">Mayor a menor</option>
+                    </select>
+                </div>
+
+                <div class="products-search">
+                    <input type="text" id="search-input" placeholder="Buscar productos...">
+                    <button id="search-button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-container">
+                <!-- Los productos se cargarán dinámicamente con JavaScript -->
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- La paginación se generará dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MetalMuebles</h3>
+                    <p>Muebles metálicos de alta calidad para hogar y oficina.</p>
+                    <div class="social-media">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="products.html">Productos</a></li>
+                        <li><a href="about.html">Nosotros</a></li>
+                        <li><a href="contact.html">Contacto</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="faq.html">Preguntas Frecuentes</a></li>
+                        <li><a href="shipping.html">Envíos</a></li>
+                        <li><a href="returns.html">Devoluciones</a></li>
+                        <li><a href="warranty.html">Garantía</a></li>
+                        <li><a href="privacy.html">Privacidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Principal #123, Ciudad</li>
+                        <li><i class="fas fa-phone"></i> +57 300 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@metalmuebles.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MetalMuebles. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/products.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Cargar todos los productos
+            loadAllProducts();
+
+            // Configurar filtros
+            setupFilters();
+
+            // Configurar paginación
+            setupPagination();
+        });
+
+        // Función para cargar todos los productos
+        function loadAllProducts() {
+            const productsContainer = document.getElementById('products-container');
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryParam = urlParams.get('category');
+
+            // Si hay un parámetro de categoría en la URL, seleccionarlo en el filtro
+            if (categoryParam) {
+                document.getElementById('category-filter').value = categoryParam;
+            }
+
+            // Filtrar productos según la categoría seleccionada
+            let filteredProducts = categoryParam ?
+                products.filter(product => product.category === categoryParam) :
+                products;
+
+            // Limpiar el contenedor
+            productsContainer.innerHTML = '';
+
+            // Mostrar productos filtrados
+            if (filteredProducts.length > 0) {
+                filteredProducts.forEach(product => {
+                    const productCard = createProductCard(product);
+                    productsContainer.appendChild(productCard);
+                });
+            } else {
+                productsContainer.innerHTML = '<p class="no-products">No se encontraron productos en esta categoría.</p>';
+            }
+        }
+
+        // Función para configurar los filtros
+        function setupFilters() {
+            const categoryFilter = document.getElementById('category-filter');
+            const priceFilter = document.getElementById('price-filter');
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+
+            // Filtro por categoría
+            categoryFilter.addEventListener('change', function () {
+                const category = this.value;
+                const url = new URL(window.location);
+
+                if (category) {
+                    url.searchParams.set('category', category);
+                } else {
+                    url.searchParams.delete('category');
+                }
+
+                window.history.pushState({}, '', url);
+                loadAllProducts();
+            });
+
+            // Filtro por precio
+            priceFilter.addEventListener('change', function () {
+                const sortOrder = this.value;
+                const productsContainer = document.getElementById('products-container');
+                const productCards = Array.from(productsContainer.children);
+
+                if (sortOrder === 'low-high') {
+                    productCards.sort((a, b) => {
+                        const priceA = parseInt(a.querySelector('.product-price').dataset.price);
+                        const priceB = parseInt(b.querySelector('.product-price').dataset.price);
+                        return priceA - priceB;
+                    });
+                } else if (sortOrder === 'high-low') {
+                    productCards.sort((a, b) => {
+                        const priceA = parseInt(a.querySelector('.product-price').dataset.price);
+                        const priceB = parseInt(b.querySelector('.product-price').dataset.price);
+                        return priceB - priceA;
+                    });
+                }
+                productCards.forEach(card => productsContainer.appendChild(card));
+            });
+
+            // Búsqueda por nombre
+            searchButton.addEventListener('click', function () {
+                const searchTerm = searchInput.value.toLowerCase();
+                const productsContainer = document.getElementById('products-container');
+                const productCards = Array.from(productsContainer.children);
+                productCards.forEach(card => {
+                    const title = card.querySelector('.product-title').textContent.toLowerCase();
+                    card.style.display = title.includes(searchTerm) ? '' : 'none';
+                });
+            });
+        }
+
+        // Función para crear una tarjeta de producto
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="../${product.image}" alt="${product.name}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-price" data-price="${product.price}">$${product.price}</p>
+                    <a href="producto.html?id=${product.id}" class="btn btn-secondary">Ver Detalles</a>
+                </div>
+            `;
+            return card;
+        }
+    </script>
+</body>
+
+</html>

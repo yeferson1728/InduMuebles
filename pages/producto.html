@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Producto - MetalMuebles</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página de producto */
+        .product-detail {
+            padding: 60px 0;
+        }
+        
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .product-gallery {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-main-image {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-info-detail {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-title-detail {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .product-category {
+            display: inline-block;
+            background-color: #ecf0f1;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .product-price-detail {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .quantity-selector label {
+            margin-right: 15px;
+            font-weight: 500;
+        }
+        
+        .quantity-selector input {
+            width: 60px;
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .product-actions-detail {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .product-actions-detail .btn {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 1rem;
+        }
+        
+        .related-products {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .related-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (mismo que en index.html) -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>MetalMuebles</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                <a href="carrito.html"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a>
+            </div>
+            <div class="user-actions">
+                <a href="login.html">Iniciar Sesión</a> | 
+                <a href="registro.html">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-container" id="product-detail-container">
+                <!-- El detalle del producto se cargará dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">Productos Relacionados</h2>
+            <div class="related-products-grid" id="related-products-container">
+                <!-- Los productos relacionados se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (mismo que en index.html) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>MetalMuebles</h3>
+                    <p>Especialistas en muebles metálicos de alta calidad para hogar, oficina e industria.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section links">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="catalogo.html">Catálogo</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="terminos.html">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section contact">
+                    <h3>Contáctanos</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Principal #123, Ciudad</p>
+                    <p><i class="fas fa-phone"></i> +123 456 7890</p>
+                    <p><i class="fas fa-envelope"></i> info@metalmuebles.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MetalMuebles. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/products.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obtener ID del producto de la URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            
+            if (productId) {
+                loadProductDetail(productId);
+                loadRelatedProducts(productId);
+            } else {
+                // Redirigir al catálogo si no hay ID
+                window.location.href = 'catalogo.html';
+            }
+        });
+        
+        function loadProductDetail(productId) {
+            const product = getProductById(productId);
+            if (!product) {
+                window.location.href = 'catalogo.html';
+                return;
+            }
+            
+            // Actualizar título de la página
+            document.title = `${product.name} - MetalMuebles`;
+            
+            const container = document.getElementById('product-detail-container');
+            container.innerHTML = `
+                <div class="product-gallery">
+                    <div class="product-main-image" style="background-image: url('../${product.image}')"></div>
+                </div>
+                <div class="product-info-detail">
+                    <h1 class="product-title-detail">${product.name}</h1>
+                    <span class="product-category">${getCategoryName(product.category)}</span>
+                    <p class="product-price-detail">$${product.price.toFixed(2)}</p>
+                    <div class="product-description">
+                        ${product.description}
+                    </div>
+                    <div class="quantity-selector">
+                        <label for="quantity">Cantidad:</label>
+                        <input type="number" id="quantity" value="1" min="1" max="10">
+                    </div>
+                    <div class="product-actions-detail">
+                        <button class="btn btn-primary" id="add-to-cart-detail" data-id="${product.id}">Añadir al Carrito</button>
+                        <button class="btn btn-secondary">Comprar Ahora</button>
+                    </div>
+                </div>
+            `;
+            
+            // Agregar event listener para el botón de añadir al carrito
+            document.getElementById('add-to-cart-detail').addEventListener('click', function() {
+                const quantity = parseInt(document.getElementById('quantity').value);
+                addToCartWithQuantity(productId, quantity);
+            });
+        }
+        
+        function loadRelatedProducts(currentProductId) {
+            const currentProduct = getProductById(currentProductId);
+            if (!currentProduct) return;
+            
+            // Obtener productos de la misma categoría
+            let relatedProducts = getProductsByCategory(currentProduct.category)
+                .filter(product => product.id !== currentProductId)
+                .slice(0, 3); // Mostrar máximo 3 productos relacionados
+            
+            // Si no hay suficientes productos en la misma categoría, agregar algunos destacados
+            if (relatedProducts.length < 3) {
+                const featuredProducts = getAllProducts()
+                    .filter(product => product.featured && product.id !== currentProductId && !relatedProducts.some(p => p.id === product.id))
+                    .slice(0, 3 - relatedProducts.length);
+                
+                relatedProducts = [...relatedProducts, ...featuredProducts];
+            }
+            
+            const container = document.getElementById('related-products-container');
+            
+            if (relatedProducts.length === 0) {
+                container.innerHTML = '<p>No hay productos relacionados disponibles.</p>';
+                return;
+            }
+            
+            relatedProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image" style="background-image: url('../${product.image}')"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">$${product.price.toFixed(2)}</p>
+                        <div class="product-actions">
+                            <a href="producto.html?id=${product.id}" class="btn btn-secondary">Ver Detalles</a>
+                            <button class="btn btn-primary add-to-cart" data-id="${product.id}">Añadir al Carrito</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(productCard);
+            });
+            
+            // Agregar event listeners para los botones de añadir al carrito
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+        
+        function getCategoryName(categorySlug) {
+            const categories = {
+                'oficina': 'Oficina',
+                'hogar': 'Hogar',
+                'industrial': 'Industrial'
+            };
+            return categories[categorySlug] || categorySlug;
+        }
+        
+        function addToCartWithQuantity(productId, quantity) {
+            // Obtener el carrito actual del localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Buscar el producto por ID
+            const product = getProductById(productId);
+            
+            if (product && quantity > 0) {
+                // Verificar si el producto ya está en el carrito
+                const existingProductIndex = cart.findIndex(item => item.id === productId);
+                
+                if (existingProductIndex >= 0) {
+                    // Incrementar cantidad si ya existe
+                    cart[existingProductIndex].quantity += quantity;
+                } else {
+                    // Agregar nuevo producto al carrito
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: quantity
+                    });
+                }
+                
+                // Guardar carrito actualizado en localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Actualizar contador del carrito
+                updateCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+                
+                // Mostrar mensaje de confirmación
+                showMessage(`${quantity} ${product.name} añadido al carrito`, 'success');
+            }
+        }
+    </script>
+</body>
+</html>

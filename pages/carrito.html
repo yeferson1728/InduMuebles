@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - MetalMuebles</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página de carrito */
+        .cart-header {
+            background-color: #f8f9fa;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .cart-content {
+            padding: 60px 0;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-empty i {
+            font-size: 4rem;
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+        
+        .cart-empty p {
+            margin-bottom: 20px;
+            color: #7f8c8d;
+        }
+        
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-table th {
+            background-color: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .cart-table td {
+            padding: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .cart-product {
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-product-image {
+            width: 80px;
+            height: 80px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        
+        .cart-product-name {
+            font-weight: 500;
+        }
+        
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-quantity button {
+            background-color: #ecf0f1;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+   </style>
+        .cart-quantity input {
+            width: 50px;
+            text-align: center;
+            margin: 0 10px;
+            padding: 5px;
+            border: 1px;
+        }
+
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    renderCart();
+});
+
+function renderCart() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const container = document.getElementById('cart-container');
+    if (!container) return;
+    if (cart.length === 0) {
+        container.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-cart"></i><p>Tu carrito está vacío.</p></div>`;
+        return;
+    }
+    let total = 0;
+    let table = `<table class="cart-table"><thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Total</th><th></th></tr></thead><tbody>`;
+    cart.forEach((item, idx) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        table += `<tr><td><div class='cart-product'><div class='cart-product-image' style='background-image:url(${item.image})'></div><span class='cart-product-name'>${item.name}</span></div></td><td>$${item.price.toFixed(2)}</td><td><div class='cart-quantity'><button onclick='updateQuantity(${idx}, -1)'>-</button><input type='text' value='${item.quantity}' readonly><button onclick='updateQuantity(${idx}, 1)'>+</button></div></td><td>$${itemTotal.toFixed(2)}</td><td><button onclick='removeFromCart(${idx})' class='btn btn-danger'>Eliminar</button></td></tr>`;
+    });
+    table += `</tbody></table><div class='cart-total'><strong>Total: $${total.toFixed(2)}</strong></div>`;
+    container.innerHTML = table;
+}
+
+function updateQuantity(index, change) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (!cart[index]) return;
+    cart[index].quantity += change;
+    if (cart[index].quantity < 1) cart[index].quantity = 1;
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+    updateCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+}
+
+function removeFromCart(index) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+    updateCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+}
+</script>
